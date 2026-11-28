@@ -113,7 +113,6 @@ namespace Everybody_Gets_One
 		// The returned lists are shared caches: read them, don't change them
 		public List<Pawn> CountedPawns(Map billMap) => Counted(billMap).pawns;
 
-		// Counted pawns that can hold equipment, apparel and inventory
 		public List<Pawn> EquippablePawns(Map billMap)
 		{
 			CountedCache cache = Counted(billMap);

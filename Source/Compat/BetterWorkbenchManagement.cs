@@ -8,7 +8,6 @@ using Verse;
 
 namespace Everybody_Gets_One.Compat
 {
-	// Better Workbench Management: its extra bill options and bill mirroring
 	[StaticConstructorOnStartup]
 	public static class BetterWorkbenchManagement
 	{
