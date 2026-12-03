@@ -123,7 +123,7 @@ namespace Everybody_Gets_One
 				list.Remove(item);
 		}
 
-		// A labelled button showing what the filter accepts; it opens the filter's checklist, whose options are built only then
+		// Opens the filter's checklist, whose options are built only then
 		private static void FilterButton(Listing_Standard listing, string key, int selectedCount, Func<string> singleLabel, Func<List<FilterOption>> getOptions, Action clear, bool available, string requiredPackageId, string tooltip)
 		{
 			Rect rect = listing.GetRect(30f);

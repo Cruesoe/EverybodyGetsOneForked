@@ -2,7 +2,6 @@ using System;
 
 namespace Everybody_Gets_One
 {
-	// One choice in a person filter's checklist
 	public class FilterOption
 	{
 		public string label;
