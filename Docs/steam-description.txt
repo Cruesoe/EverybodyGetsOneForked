@@ -21,3 +21,6 @@ Safe to add to an existing save. Bills from the original keep their mode, but wh
 
 [h2]Credits[/h2]
 Based on [b]Uuugggg[/b]'s Everybody Gets One and [b]Memegoddess[/b]'s [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3530806680]Everybody Gets One - Continued[/url] (MIT).
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
