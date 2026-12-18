@@ -26,7 +26,7 @@ namespace Everybody_Gets_One
 
 		private static PersonCountWorldComp Comp => Find.World.GetComponent<PersonCountWorldComp>();
 
-		public override Vector2 InitialSize => new Vector2(460f, 690f);
+		public override Vector2 InitialSize => new Vector2(460f, 720f);
 
 		public override void DoWindowContents(Rect inRect)
 		{
@@ -53,6 +53,7 @@ namespace Everybody_Gets_One
 			CheckboxIn(new Rect(ageRow.x + third, ageRow.y, third - 10f, ageRow.height), "EGO_CountChildren", ref counter.children, ModsConfig.BiotechActive, ModContentPack.BiotechModPackageId, true);
 			CheckboxIn(new Rect(ageRow.x + 2f * third, ageRow.y, third - 10f, ageRow.height), "EGO_CountBabies", ref counter.babies, ModsConfig.BiotechActive, ModContentPack.BiotechModPackageId, true);
 			listing.Gap(listing.verticalSpacing);
+			Checkbox(listing, "EGO_CountWarcaskets", ref counter.warcaskets, Compat.VFEPirates.Active, Compat.VFEPirates.PackageId, true);
 			FilterButton(listing, "EGO_FilterXenotype", counter.xenotypes.Count + counter.customXenotypes.Count,
 				() => counter.xenotypes.Count > 0 ? counter.xenotypes[0].LabelCap.Resolve() : counter.customXenotypes[0].CapitalizeFirst(),
 				XenotypeOptions, () => { counter.xenotypes.Clear(); counter.customXenotypes.Clear(); }, ModsConfig.BiotechActive, ModContentPack.BiotechModPackageId, null);
@@ -139,13 +140,13 @@ namespace Everybody_Gets_One
 			listing.Gap(listing.verticalSpacing);
 		}
 
-		private static void Checkbox(Listing_Standard listing, string key, ref bool value, bool available, string requiredPackageId)
+		private static void Checkbox(Listing_Standard listing, string key, ref bool value, bool available, string requiredPackageId, bool unavailableValue = false)
 		{
-			CheckboxIn(listing.GetRect(Text.LineHeight), key, ref value, available, requiredPackageId);
+			CheckboxIn(listing.GetRect(Text.LineHeight), key, ref value, available, requiredPackageId, unavailableValue);
 			listing.Gap(listing.verticalSpacing);
 		}
 
-		// Options for an inactive DLC stay visible but greyed out, showing unavailableValue, with a tooltip naming the DLC
+		// Options for an inactive DLC or mod stay visible but greyed out, showing unavailableValue, with a tooltip naming it
 		private static void CheckboxIn(Rect rect, string key, ref bool value, bool available, string requiredPackageId, bool unavailableValue = false)
 		{
 			bool shown = available ? value : unavailableValue;
@@ -157,6 +158,8 @@ namespace Everybody_Gets_One
 		}
 
 		private static string RequiresDlc(string packageId) =>
-			"EGO_RequiresDlc".Translate(ModLister.GetExpansionWithIdentifier(packageId)?.label ?? packageId);
+			packageId == Compat.VFEPirates.PackageId
+				? "EGO_RequiresVFEPirates".Translate()
+				: "EGO_RequiresDlc".Translate(ModLister.GetExpansionWithIdentifier(packageId)?.label ?? packageId);
 	}
 }
