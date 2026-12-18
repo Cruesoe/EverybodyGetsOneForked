@@ -15,6 +15,7 @@
   <EGO_CountAdults>Adults</EGO_CountAdults>
   <EGO_CountChildren>Children</EGO_CountChildren>
   <EGO_CountBabies>Babies</EGO_CountBabies>
+  <EGO_CountWarcaskets>People in warcaskets</EGO_CountWarcaskets>
   <EGO_FilterXenotype>Xenotype</EGO_FilterXenotype>
   <EGO_FilterIdeo>Ideoligion</EGO_FilterIdeo>
   <EGO_FilterApparelPolicy>Apparel policy</EGO_FilterApparelPolicy>
@@ -29,4 +30,5 @@
   <EGO_SetAsDefaultTip>Bills that haven't been changed from the default count people this way.</EGO_SetAsDefaultTip>
   <EGO_ResetCounter>Reset to default</EGO_ResetCounter>
   <EGO_RequiresDlc>Requires {0}.</EGO_RequiresDlc>
+  <EGO_RequiresVFEPirates>Requires Vanilla Factions Expanded - Pirates.</EGO_RequiresVFEPirates>
 </LanguageData>

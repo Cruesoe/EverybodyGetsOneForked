@@ -8,7 +8,7 @@ A fork of Everybody Gets One - Continued that needs only Harmony. The original r
 [*][b]Do X per person[/b] keeps X items for every person.
 [*][b]Do while more than X[/b] crafts while you have more than X of the recipe's ingredient.
 [*]Each per-person bill has an "Edit who counts as a person" button, where you can count colonists, slaves, prisoners, quest lodgers, colony mechanoids or colony animals, on the bill's map or on every map.
-[*]Narrow who counts by age (adults, children, babies), xenotype, ideoligion or apparel policy.
+[*]Narrow who counts by age (adults, children, babies), xenotype, ideoligion or apparel policy, or leave out people in warcaskets (Vanilla Factions Expanded - Pirates).
 [*]"Set as default" makes those choices the default for every bill you haven't changed.
 [*]"Count equipped" counts only the pawns the bill counts as people.
 [*]Copying and pasting a bill also copies who it counts.
