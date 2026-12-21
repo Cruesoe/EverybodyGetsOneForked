@@ -20,6 +20,7 @@ namespace Everybody_Gets_One
 		public bool adults = true;
 		public bool children = true;
 		public bool babies = true;
+		public bool warcaskets = true;
 		public List<XenotypeDef> xenotypes = new();
 		public List<string> customXenotypes = new();
 		public List<Ideo> ideos = new();
@@ -51,9 +52,10 @@ namespace Everybody_Gets_One
 			return colonists;
 		}
 
-		// Filters for an inactive DLC are ignored
+		// Filters for an inactive DLC or mod are ignored
 		private bool MatchesFilters(Pawn pawn)
 		{
+			if (!warcaskets && Compat.VFEPirates.InWarcasket(pawn)) return false;
 			if (ModsConfig.BiotechActive)
 			{
 				if (!MatchesAge(pawn.DevelopmentalStage)) return false;
@@ -139,11 +141,19 @@ namespace Everybody_Gets_One
 		public bool SameSettings(PersonCounter other) =>
 			colonists == other.colonists && slaves == other.slaves && prisoners == other.prisoners && questLodgers == other.questLodgers &&
 			mechanoids == other.mechanoids && animals == other.animals && allMaps == other.allMaps &&
-			adults == other.adults && children == other.children && babies == other.babies &&
+			adults == other.adults && children == other.children && babies == other.babies && warcaskets == other.warcaskets &&
 			SameItems(xenotypes, other.xenotypes) && SameItems(customXenotypes, other.customXenotypes) &&
 			SameItems(ideos, other.ideos) && SameItems(apparelPolicies, other.apparelPolicies);
 
-		private static bool SameItems<T>(List<T> a, List<T> b) => a.Count == b.Count && a.All(b.Contains);
+		private static bool SameItems<T>(List<T> a, List<T> b)
+		{
+			if (a.Count != b.Count)
+				return false;
+			for (int i = 0; i < a.Count; i++)
+				if (!b.Contains(a[i]))
+					return false;
+			return true;
+		}
 
 		public void ExposeData()
 		{
@@ -160,6 +170,7 @@ namespace Everybody_Gets_One
 			Scribe_Values.Look(ref adults, "adults", true);
 			Scribe_Values.Look(ref children, "children", true);
 			Scribe_Values.Look(ref babies, "babies", true);
+			Scribe_Values.Look(ref warcaskets, "warcaskets", true);
 			Scribe_Collections.Look(ref xenotypes, "xenotypes", LookMode.Def);
 			Scribe_Collections.Look(ref customXenotypes, "customXenotypes", LookMode.Value);
 			Scribe_Collections.Look(ref ideos, "ideos", LookMode.Reference);

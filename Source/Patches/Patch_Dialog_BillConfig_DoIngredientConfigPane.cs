@@ -17,7 +17,7 @@ namespace Everybody_Gets_One.Patches
 			if (!___bill.repeatMode.IsPerPerson())
 				return;
 
-			if (Widgets.ButtonText(new Rect(x, y, width, ButtonHeight), "TD.EditWhoCountsAsAPerson".Translate()))
+			if (Widgets.ButtonText(new Rect(x, y, width, ButtonHeight), Translated.Get("TD.EditWhoCountsAsAPerson")))
 				Find.WindowStack.Add(new PersonCounterWindow(___bill));
 
 			y += ButtonHeight + Gap;

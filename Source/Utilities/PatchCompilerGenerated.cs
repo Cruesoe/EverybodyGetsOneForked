@@ -12,7 +12,6 @@ namespace Everybody_Gets_One.Utilities
 		public static void PatchGeneratedMethod(this Harmony harmony, Type masterType, Func<MethodInfo, bool> check,
 			HarmonyMethod prefix = null, HarmonyMethod postfix = null, HarmonyMethod transpiler = null)
 		{
-			//Find the compiler-created method nested in masterType that passes the check, Patch it
 			List<Type> nestedTypes = new List<Type>(masterType.GetNestedTypes(BindingFlags.NonPublic));
 			while (nestedTypes.Any())
 			{
