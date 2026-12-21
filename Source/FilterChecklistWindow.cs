@@ -35,7 +35,7 @@ namespace Everybody_Gets_One
 			Text.Font = GameFont.Small;
 
 			Rect anyRect = new Rect(inRect.x, inRect.y + 40f, inRect.width, 30f);
-			if (Widgets.ButtonText(anyRect, "EGO_FilterAcceptAny".Translate()))
+			if (Widgets.ButtonText(anyRect, Translated.Get("EGO_FilterAcceptAny")))
 				clear();
 
 			Rect outRect = new Rect(inRect.x, anyRect.yMax + 10f, inRect.width, inRect.yMax - anyRect.yMax - 10f);

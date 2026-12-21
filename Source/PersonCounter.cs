@@ -145,7 +145,15 @@ namespace Everybody_Gets_One
 			SameItems(xenotypes, other.xenotypes) && SameItems(customXenotypes, other.customXenotypes) &&
 			SameItems(ideos, other.ideos) && SameItems(apparelPolicies, other.apparelPolicies);
 
-		private static bool SameItems<T>(List<T> a, List<T> b) => a.Count == b.Count && a.All(b.Contains);
+		private static bool SameItems<T>(List<T> a, List<T> b)
+		{
+			if (a.Count != b.Count)
+				return false;
+			for (int i = 0; i < a.Count; i++)
+				if (!b.Contains(a[i]))
+					return false;
+			return true;
+		}
 
 		public void ExposeData()
 		{
